@@ -71,7 +71,7 @@
 - Daily study goal is editable and **persisted per user**
 
 ### 🗺️ Syllabus Roadmap *(AI-powered)*
-- **Upload a PDF syllabus** and Gemini AI parses it instantly
+- **Upload a PDF syllabus** and Groq AI parses it instantly
 - Auto-generates a **chapter-by-chapter study roadmap**
 - Mark individual chapters as complete
 - Visual progress tracking across the full syllabus
@@ -112,7 +112,7 @@ All user data is securely stored in **Firebase Firestore**, organised per user:
 | **Authentication** | [Firebase Authentication](https://firebase.google.com/products/auth) |
 | **Database** | [Cloud Firestore](https://firebase.google.com/products/firestore) |
 | **Hosting** | [Firebase Hosting](https://firebase.google.com/products/hosting) |
-| **AI / ML** | [Google Gemini API](https://aistudio.google.com) via [`google_generative_ai`](https://pub.dev/packages/google_generative_ai) |
+| **AI / ML** | [Groq API](https://console.groq.com/home)  |
 | **File Handling** | [`file_picker`](https://pub.dev/packages/file_picker) |
 | **State Management** | `ChangeNotifier` + `InheritedNotifier` (no external package) |
 | **Animations** | `AnimationController`, `AnimatedBuilder`, `MouseRegion` |
@@ -128,7 +128,7 @@ All user data is securely stored in **Firebase Firestore**, organised per user:
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) `>=3.12.0`
 - [Dart SDK](https://dart.dev/get-dart) `>=3.0.0`
 - A [Firebase project](https://console.firebase.google.com) with **Authentication** and **Firestore** enabled
-- A [Google Gemini API key](https://aistudio.google.com/app/apikey) *(for syllabus AI feature)*
+- A [Groq API key](https://console.groq.com/keys) *(for syllabus AI feature)*
 
 ---
 
@@ -164,7 +164,7 @@ Create the file `lib/secrets.dart` (gitignored):
 
 ```dart
 // lib/secrets.dart
-const String geminiApiKey = 'YOUR_GEMINI_API_KEY_HERE';
+const String groqApiKey = 'YOUR_GROQ_API_KEY_HERE';
 ```
 
 ### 5. Run the app
@@ -297,7 +297,7 @@ The following files are **gitignored** and must be created locally:
 | File | Purpose |
 |---|---|
 | `lib/firebase_options.dart` | Firebase project credentials |
-| `lib/secrets.dart` | Gemini API key |
+| `lib/secrets.dart` | GroqAPI key |
 
 **Never commit API keys or credentials to a public repository.**
 
