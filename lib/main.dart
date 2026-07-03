@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
+// ignore: avoid_web_libraries_in_flutter
+import 'dart:html' as html;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:math' as math;
@@ -2582,6 +2584,179 @@ class _ProfileSheetContentState extends State<_ProfileSheetContent> {
     _newPassCtrl.clear(); _confirmCtrl.clear();
   }
 
+  void _showContactDialog(BuildContext context, CeladonTheme ct) {
+    const contactEmail = 'vanimishra0707@gmail.com';
+    bool copied = false;
+
+    showDialog(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setLocal) => Dialog(
+          backgroundColor: Colors.transparent,
+          child: Container(
+            constraints: const BoxConstraints(maxWidth: 360),
+            decoration: BoxDecoration(
+              color: ct.surfaceAlt,
+              borderRadius: BorderRadius.circular(24),
+              boxShadow: [BoxShadow(color: ct.shadow, blurRadius: 32, offset: const Offset(0, 12))],
+            ),
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Icon header
+                Container(
+                  width: 60, height: 60,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF6A8FA0).withAlpha(20),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(Icons.support_agent_rounded, size: 30, color: Color(0xFF6A8FA0)),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Contact Support',
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: ct.textPrimary),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Have a question, bug report, or feedback?\nReach out and we\'ll get back to you!',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 12, color: ct.textSecondary, height: 1.5),
+                ),
+                const SizedBox(height: 20),
+
+                // Email card
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: ct.surface,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: ct.border),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.email_rounded, size: 18, color: Color(0xFF6A8FA0)),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          contactEmail,
+                          style: TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w600,
+                            color: ct.textPrimary,
+                            letterSpacing: 0.2,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 14),
+
+                // Action buttons
+                Row(
+                  children: [
+                    // Copy button
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () async {
+                          await Clipboard.setData(const ClipboardData(text: contactEmail));
+                          setLocal(() => copied = true);
+                          Future.delayed(const Duration(seconds: 2), () {
+                            if (ctx.mounted) setLocal(() => copied = false);
+                          });
+                        },
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          decoration: BoxDecoration(
+                            color: copied
+                                ? CeladonColors.sage.withAlpha(30)
+                                : ct.surface,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: copied ? CeladonColors.sage : ct.border,
+                            ),
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                copied ? Icons.check_rounded : Icons.copy_rounded,
+                                size: 14,
+                                color: copied ? CeladonColors.sage : ct.textSecondary,
+                              ),
+                              const SizedBox(width: 6),
+                              Text(
+                                copied ? 'Copied!' : 'Copy',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: copied ? CeladonColors.sage : ct.textSecondary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    // Open mail app button
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: () {
+                          html.window.open(
+                            'mailto:$contactEmail?subject=Celadon%20App%20Support',
+                            '_blank',
+                          );
+                        },
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(vertical: 12),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF6A8FA0),
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(Icons.open_in_new_rounded, size: 14, color: Colors.white),
+                              SizedBox(width: 6),
+                              Text(
+                                'Email App',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+
+                // Close button
+                GestureDetector(
+                  onTap: () => Navigator.pop(ctx),
+                  child: Text(
+                    'Close',
+                    style: TextStyle(fontSize: 12, color: ct.textSecondary),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+
+
   @override
   Widget build(BuildContext context) {
     final ct    = context.ct;
@@ -2714,19 +2889,10 @@ class _ProfileSheetContentState extends State<_ProfileSheetContent> {
           // ── Contact support
           _SheetTile(
             icon: Icons.support_agent_rounded,
-            label: 'Contact',
+            label: 'Contact Support',
             color: const Color(0xFF6A8FA0),
             fg: ct.textPrimary,
-            onTap: () {
-              Navigator.pop(context);
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('email: vanimishra0707@gmail.com'),
-                  backgroundColor: Color.fromARGB(255, 110, 95, 69),
-                  duration: Duration(seconds: 5),
-                ),
-              );
-            },
+            onTap: () => _showContactDialog(context, ct),
           ),
 
           Divider(color: ct.border, height: 1),
