@@ -71,7 +71,7 @@
 - Daily study goal is editable and **persisted per user**
 
 ### 🗺️ Syllabus Roadmap *(AI-powered)*
-- **Upload a PDF syllabus** and Gemini AI parses it instantly
+- **Upload a PDF or image syllabus** and Grok (xAI) parses it instantly
 - Auto-generates a **chapter-by-chapter study roadmap**
 - Mark individual chapters as complete
 - Visual progress tracking across the full syllabus
@@ -112,7 +112,7 @@ All user data is securely stored in **Firebase Firestore**, organised per user:
 | **Authentication** | [Firebase Authentication](https://firebase.google.com/products/auth) |
 | **Database** | [Cloud Firestore](https://firebase.google.com/products/firestore) |
 | **Hosting** | [Firebase Hosting](https://firebase.google.com/products/hosting) |
-| **AI / ML** | [Google Gemini API](https://aistudio.google.com) via [`google_generative_ai`](https://pub.dev/packages/google_generative_ai) |
+| **AI / ML** | [xAI Grok API](https://x.ai/api) (`grok-3-mini` for text, `grok-2-vision-1212` for images) via [`http`](https://pub.dev/packages/http) |
 | **File Handling** | [`file_picker`](https://pub.dev/packages/file_picker) |
 | **State Management** | `ChangeNotifier` + `InheritedNotifier` (no external package) |
 | **Animations** | `AnimationController`, `AnimatedBuilder`, `MouseRegion` |
@@ -128,7 +128,7 @@ All user data is securely stored in **Firebase Firestore**, organised per user:
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) `>=3.12.0`
 - [Dart SDK](https://dart.dev/get-dart) `>=3.0.0`
 - A [Firebase project](https://console.firebase.google.com) with **Authentication** and **Firestore** enabled
-- A [Google Gemini API key](https://aistudio.google.com/app/apikey) *(for syllabus AI feature)*
+- An [xAI (Grok) API key](https://console.x.ai) *(for syllabus AI feature)*
 
 ---
 
@@ -158,14 +158,16 @@ This will create `lib/firebase_options.dart` automatically.
 
 > ⚠️ **Do not commit this file.** It is already listed in `.gitignore`.
 
-### 4. Add your Gemini API Key
+### 4. Add your Grok (xAI) API Key
 
 Create the file `lib/secrets.dart` (gitignored):
 
 ```dart
 // lib/secrets.dart
-const String geminiApiKey = 'YOUR_GEMINI_API_KEY_HERE';
+const String grokApiKey = 'YOUR_XAI_GROK_API_KEY_HERE';
 ```
+
+A safe-to-commit template is provided at `lib/secrets.dart.example` — copy it to `lib/secrets.dart` and fill in your key.
 
 ### 5. Run the app
 
@@ -243,32 +245,73 @@ https://YOUR-PROJECT-ID.web.app
 
 ## 📁 Project Structure
 
+The app is organised feature-first under `lib/`, rather than as one large file:
+
 ```
 celadon/
 │
 ├── lib/
-│   ├── main.dart                 # Full application code
-│   ├── firebase_options.dart     # Firebase config — GITIGNORED, generate locally
-│   └── secrets.dart              # Gemini API key — GITIGNORED, create locally
+│   ├── main.dart                     # Entry point + CeladonApp root
+│   ├── firebase_options.dart         # Firebase config — GITIGNORED, generate locally
+│   ├── secrets.dart                  # Grok (xAI) API key — GITIGNORED, create locally
+│   ├── secrets.dart.example          # Safe-to-commit template for secrets.dart
+│   │
+│   ├── theme/
+│   │   └── celadon_theme.dart        # Colour tokens + light/dark theme
+│   │
+│   ├── utils/
+│   │   └── date_helpers.dart         # isToday / isThisWeek / isThisMonth
+│   │
+│   ├── models/
+│   │   ├── task.dart                 # Priority, Task
+│   │   ├── day_event.dart            # DayType, DayEvent
+│   │   ├── study_subject.dart        # SubjectStudy
+│   │   └── syllabus_models.dart      # SyllabusChapter, SyllabusSubject
+│   │
+│   ├── services/
+│   │   ├── auth_service.dart         # Firebase Auth wrapper
+│   │   └── db_service.dart           # Firestore read/write helpers
+│   │
+│   ├── state/
+│   │   ├── app_state.dart            # Profile & theme app-wide state
+│   │   └── calendar_state.dart       # Calendar events state + providers
+│   │
+│   ├── widgets/                      # Shared across multiple screens
+│   │   ├── pressable.dart
+│   │   ├── add_button.dart
+│   │   ├── notebook_background.dart
+│   │   ├── screen_header.dart
+│   │   ├── mini_calendar_widget.dart
+│   │   ├── full_calendar_modal.dart
+│   │   ├── profile_avatar.dart
+│   │   ├── profile_sheet.dart
+│   │   └── decor/                    # Decorative painters
+│   │
+│   └── screens/
+│       ├── login/                    # Login screen, form, page-flip transition
+│       ├── shell/                    # Bottom-nav shell wrapping the 3 tabs
+│       ├── today/                    # Task manager tab
+│       ├── study/                    # Study hours tracker tab
+│       └── syllabus/                 # AI syllabus roadmap tab
 │
 ├── assets/
-│   ├── main_screen.png           # Login screen background illustration
-│   └── bear.png                  # Bear mascot PNG
+│   ├── main_screen.png               # Login screen background illustration
+│   └── bear.png                      # Bear mascot PNG
 │
 ├── web/
-│   ├── index.html                # Web entry point & meta tags
-│   ├── manifest.json             # PWA manifest (name, colours, icons)
-│   └── icons/                    # App icons (192px, 512px)
+│   ├── index.html                    # Web entry point & meta tags
+│   ├── manifest.json                 # PWA manifest (name, colours, icons)
+│   └── icons/                        # App icons (192px, 512px)
 │
-├── images/                       # README screenshots- shifted to assets
+├── images/                           # README screenshots — shifted to assets
 │
-├── android/                      # Android platform files
-├── ios/                          # iOS platform files
-├── windows/                      # Windows platform files
+├── android/                          # Android platform files
+├── ios/                              # iOS platform files
+├── windows/                          # Windows platform files
 │
-├── pubspec.yaml                  # Flutter dependencies
-├── firebase.json                 # Firebase Hosting config
-├── .firebaserc                   # Firebase project alias
+├── pubspec.yaml                      # Flutter dependencies
+├── firebase.json                     # Firebase Hosting config
+├── .firebaserc                       # Firebase project alias
 ├── .gitignore
 └── README.md
 ```
@@ -284,7 +327,7 @@ dependencies:
   firebase_core: ^4.10.0
   firebase_auth: ^6.5.2
   cloud_firestore: ^6.5.0
-  google_generative_ai: ^0.4.6
+  http: ^1.2.2
   file_picker: ^8.1.7
 ```
 
@@ -297,7 +340,7 @@ The following files are **gitignored** and must be created locally:
 | File | Purpose |
 |---|---|
 | `lib/firebase_options.dart` | Firebase project credentials |
-| `lib/secrets.dart` | Gemini API key |
+| `lib/secrets.dart` | Grok (xAI) API key |
 
 **Never commit API keys or credentials to a public repository.**
 
