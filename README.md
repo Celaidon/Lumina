@@ -71,7 +71,11 @@
 - Daily study goal is editable and **persisted per user**
 
 ### 🗺️ Syllabus Roadmap *(AI-powered)*
+<<<<<<< HEAD
 - **Upload a PDF or image syllabus** and Grok (xAI) parses it instantly
+=======
+- **Upload a PDF syllabus** and Groq AI parses it instantly
+>>>>>>> 5607bb7c91810ca9252ed9c5b07af505a597e062
 - Auto-generates a **chapter-by-chapter study roadmap**
 - Mark individual chapters as complete
 - Visual progress tracking across the full syllabus
@@ -112,7 +116,11 @@ All user data is securely stored in **Firebase Firestore**, organised per user:
 | **Authentication** | [Firebase Authentication](https://firebase.google.com/products/auth) |
 | **Database** | [Cloud Firestore](https://firebase.google.com/products/firestore) |
 | **Hosting** | [Firebase Hosting](https://firebase.google.com/products/hosting) |
+<<<<<<< HEAD
 | **AI / ML** | [xAI Grok API](https://x.ai/api) (`grok-3-mini` for text, `grok-2-vision-1212` for images) via [`http`](https://pub.dev/packages/http) |
+=======
+| **AI / ML** | [Groq API](https://console.groq.com/home)  |
+>>>>>>> 5607bb7c91810ca9252ed9c5b07af505a597e062
 | **File Handling** | [`file_picker`](https://pub.dev/packages/file_picker) |
 | **State Management** | `ChangeNotifier` + `InheritedNotifier` (no external package) |
 | **Animations** | `AnimationController`, `AnimatedBuilder`, `MouseRegion` |
@@ -128,7 +136,11 @@ All user data is securely stored in **Firebase Firestore**, organised per user:
 - [Flutter SDK](https://docs.flutter.dev/get-started/install) `>=3.12.0`
 - [Dart SDK](https://dart.dev/get-dart) `>=3.0.0`
 - A [Firebase project](https://console.firebase.google.com) with **Authentication** and **Firestore** enabled
+<<<<<<< HEAD
 - An [xAI (Grok) API key](https://console.x.ai) *(for syllabus AI feature)*
+=======
+- A [Groq API key](https://console.groq.com/keys) *(for syllabus AI feature)*
+>>>>>>> 5607bb7c91810ca9252ed9c5b07af505a597e062
 
 ---
 
@@ -164,7 +176,11 @@ Create the file `lib/secrets.dart` (gitignored):
 
 ```dart
 // lib/secrets.dart
+<<<<<<< HEAD
 const String grokApiKey = 'YOUR_XAI_GROK_API_KEY_HERE';
+=======
+const String groqApiKey = 'YOUR_GROQ_API_KEY_HERE';
+>>>>>>> 5607bb7c91810ca9252ed9c5b07af505a597e062
 ```
 
 A safe-to-commit template is provided at `lib/secrets.dart.example` — copy it to `lib/secrets.dart` and fill in your key.
@@ -340,7 +356,11 @@ The following files are **gitignored** and must be created locally:
 | File | Purpose |
 |---|---|
 | `lib/firebase_options.dart` | Firebase project credentials |
+<<<<<<< HEAD
 | `lib/secrets.dart` | Grok (xAI) API key |
+=======
+| `lib/secrets.dart` | GroqAPI key |
+>>>>>>> 5607bb7c91810ca9252ed9c5b07af505a597e062
 
 **Never commit API keys or credentials to a public repository.**
 
